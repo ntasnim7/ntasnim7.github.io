@@ -6,7 +6,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body><div class="site-shell">
+<link rel="stylesheet" href="style.css">
+<style>
+  .project-row { display: flex; align-items: center; gap: 28px; }
+  .project-info { flex: 1; min-width: 0; }
+  .project-image { width: 260px; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 12px; flex-shrink: 0; }
+  @media (max-width: 800px) {
+    .project-row { flex-direction: column; align-items: flex-start; }
+    .project-image { width: 100%; }
+  }
+</style></head><body><div class="site-shell">
 
 <header class="topbar">
   <a class="brand" href="index.html" aria-label="Noor-e Tasnim home">NT<span>.</span></a>
@@ -20,9 +29,9 @@
 <main>
 <section class="page-hero"><span class="eyebrow">SELECTED WORK</span><h1>My <span class="gradient-text">projects.</span></h1><p>A selection of coursework and personal projects involving embedded systems, low-level programming, data structures, and computer vision.</p></section>
 <section class="projects-list">
-<article class="project-row"><div class="project-number">01</div><div class="project-info"><span class="project-type">C · ESP32-C6 · DATA STRUCTURES</span><h2><a href="buzzbelt.html">BuzzBelt: Embedded Conveyor Belt Game ↗</a></h2><p>Developed a handheld 2D game in C on the ESP32-C6 for Georgia Tech's ECE 2035. Implemented a doubly linked list to manage parts moving along a conveyor belt, integrated physical controls and a uLCD, and built game logic for order tracking, scoring, and increasing difficulty.</p><div class="tag-list"><span>C</span><span>ESP32-C6</span><span>Doubly Linked Lists</span><span>PlatformIO</span><span>ESP-IDF</span></div></div><a class="project-arrow" href="buzzbelt.html">↗</a></article>
-<article class="project-row"><div class="project-number">02</div><div class="project-info"><span class="project-type">PYTHON · RASPBERRY PI · OPENCV</span><h2><a href="facial-recognition.html">Embedded Facial Attendance & Security System ↗</a></h2><p>Built a Raspberry Pi-based real-time system that recognizes known faces, provides hardware feedback, and logs attendance. Integrated a camera, status LEDs, and an I²C LCD, and used frame scaling to improve performance on limited hardware.</p><div class="tag-list"><span>Python</span><span>Raspberry Pi</span><span>OpenCV</span><span>GPIO</span><span>I²C</span></div></div><a class="project-arrow" href="facial-recognition.html">↗</a></article>
-<article class="project-row"><div class="project-number">03</div><div class="project-info"><span class="project-type">C · RISC-V ASSEMBLY · ALGORITHMS</span><h2><a href="find-george.html">Find George: Scaled Image Pattern Search ↗</a></h2><p>Built a program for Georgia Tech's ECE 2035 that locates a specific character in a 64×64 image. Implemented the search in C and RISC-V assembly, handled multiple target scales and visually similar decoys, and considered code size, instruction count, and register/memory usage.</p><div class="tag-list"><span>C</span><span>RISC-V</span><span>Assembly</span><span>Algorithms</span><span>Optimization</span></div></div><a class="project-arrow" href="find-george.html">↗</a></article>
+<article class="project-row"><div class="project-number">01</div><div class="project-info"><span class="project-type">C · ESP32-C6 · DATA STRUCTURES</span><h2><a href="buzzbelt.html">BuzzBelt: Embedded Conveyor Belt Game ↗</a></h2><p>Developed a handheld 2D game in C on the ESP32-C6 for Georgia Tech's ECE 2035. Implemented a doubly linked list to manage parts moving along a conveyor belt, integrated physical controls and a uLCD, and built game logic for order tracking, scoring, and increasing difficulty.</p><div class="tag-list"><span>C</span><span>ESP32-C6</span><span>Doubly Linked Lists</span><span>PlatformIO</span><span>ESP-IDF</span></div></div><img class="project-image" src="buzzbelt.jpg" alt="BuzzBelt game on the ESP32-C6"><a class="project-arrow" href="buzzbelt.html">↗</a></article>
+<article class="project-row"><div class="project-number">02</div><div class="project-info"><span class="project-type">PYTHON · RASPBERRY PI · OPENCV</span><h2><a href="facial-recognition.html">Embedded Facial Attendance & Security System ↗</a></h2><p>Built a Raspberry Pi-based real-time system that recognizes known faces, provides hardware feedback, and logs attendance. Integrated a camera, status LEDs, and an I²C LCD, and used frame scaling to improve performance on limited hardware.</p><div class="tag-list"><span>Python</span><span>Raspberry Pi</span><span>OpenCV</span><span>GPIO</span><span>I²C</span></div></div><img class="project-image" src="facial-recognition.jpg" alt="Raspberry Pi facial attendance system"><a class="project-arrow" href="facial-recognition.html">↗</a></article>
+<article class="project-row"><div class="project-number">03</div><div class="project-info"><span class="project-type">C · RISC-V ASSEMBLY · ALGORITHMS</span><h2><a href="find-george.html">Find George: Scaled Image Pattern Search ↗</a></h2><p>Built a program for Georgia Tech's ECE 2035 that locates a specific character in a 64×64 image. Implemented the search in C and RISC-V assembly, handled multiple target scales and visually similar decoys, and considered code size, instruction count, and register/memory usage.</p><div class="tag-list"><span>C</span><span>RISC-V</span><span>Assembly</span><span>Algorithms</span><span>Optimization</span></div></div><img class="project-image" src="find-george.jpg" alt="Find George image search example"><a class="project-arrow" href="find-george.html">↗</a></article>
 </section>
 </main>
 <footer><a class="brand" href="index.html">NT<span>.</span></a>
