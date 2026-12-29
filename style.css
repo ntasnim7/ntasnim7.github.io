@@ -1,3 +1,4 @@
+
 :root {
     --bg: #080F19;
     --panel: #101C2A;
@@ -178,35 +179,53 @@ a {
     color: var(--muted);
 }
 
-/* GEORGIA TECH WORDMARK CAMPUS CARD */
+/* GEORGIA TECH CAMPUS CARD */
 
 .gt-campus-card {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: fit-content;
+    gap: 13px;
     margin-top: 18px;
-    padding: 12px 16px;
-    background: #ffffff;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    padding: 16px;
+    background: linear-gradient(120deg, #003057, #102A43);
+    border: 1px solid rgba(179, 163, 105, .4);
+    border-radius: 9px;
+    max-width: 360px;
 }
 
-.gt-wordmark {
-    display: block;
-    width: 115px;
-    height: 115px;
-    object-fit: contain;
+.gt-card-accent {
+    width: 4px;
+    height: 42px;
+    background: var(--gt-gold);
+    border-radius: 4px;
 }
 
-/* GEORGIA TECH SEAL */
+.gt-campus-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
 
-.gt-seal {
-    display: block;
-    width: 90px;
-    height: 90px;
-    object-fit: contain;
-    border-radius: 50%;
+.gt-campus-card div span {
+    font: 9px 'DM Mono', monospace;
+    color: var(--gt-light-gold);
+    letter-spacing: 1px;
+}
+
+.gt-campus-card div strong {
+    font-size: 17px;
+    color: white;
+}
+
+.gt-campus-card div small {
+    font-size: 11px;
+    color: #C3D0DD;
+}
+
+.gt-card-location {
+    margin-left: auto;
+    font: 10px 'DM Mono', monospace;
+    color: var(--gt-light-gold);
 }
 
 /* HERO TEXT */
