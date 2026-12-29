@@ -6,7 +6,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body><div class="site-shell">
+<link rel="stylesheet" href="style.css">
+<style>
+  .fg-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:24px 0 8px; }
+  .fg-gallery figure, .fg-card { margin:0; padding:14px; border:1px solid rgba(148,163,184,.22); border-radius:14px; background:rgba(148,163,184,.06); }
+  .fg-gallery img { display:block; width:100%; aspect-ratio:1/1; object-fit:contain; background:#fff; border-radius:8px; image-rendering:pixelated; }
+  .fg-gallery figcaption { margin-top:10px; font-size:13px; opacity:.8; }
+  .fg-gallery figcaption b { display:block; color:#c5b47a; }
+  .fg-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:20px 0; }
+  .fg-card strong { display:block; font-size:24px; color:#c5b47a; }
+  .fg-credit { font-size:12px; opacity:.6; }
+  .detail-main h2 { margin-top:40px; }
+  @media (max-width:600px) { .fg-gallery, .fg-cards { grid-template-columns:1fr; } }
+</style></head><body><div class="site-shell">
 
 <header class="topbar">
   <a class="brand" href="index.html" aria-label="Noor-e Tasnim home">NT<span>.</span></a>
@@ -18,9 +30,18 @@
   </nav>
 </header>
 <main><section class="detail-hero"><a class="back-link" href="projects.html">← ALL PROJECTS</a><div class="eyebrow">PROJECT 03 · LOW-LEVEL PROGRAMMING / ALGORITHMS</div><h1>Find George.</h1><p>A scaled image pattern-search program implemented in C and RISC-V assembly for Georgia Tech's ECE 2035.</p><div class="tag-list"><span>C</span><span>RISC-V ASSEMBLY</span><span>ALGORITHMS</span><span>OPTIMIZATION</span></div></section>
-<section class="detail-content"><div class="detail-main"><h2>Overview</h2><p>Built a program for Georgia Tech's ECE 2035 that locates one specific character, George P. Burdell, in a crowded 64×64 pixel image. The target can appear at scales from 1× to 5× among look-alike faces that may differ by only a color or a small feature.</p><h2>Implementation</h2><ul><li>Implemented the search in C and then in RISC-V assembly.</li><li>Handled five possible target scales and near-identical decoys requiring exact matching.</li><li>Designed around three efficiency metrics: code size, instructions executed, and register/memory storage.</li><li>Tested and debugged against varied crowd scenes to verify correct bounding-box output.</li></ul><h2>Skills applied</h2><p>C, RISC-V assembly, low-level programming, algorithm implementation, debugging, and performance-aware design.</p><div class="next-project"><span class="section-label">CONTINUE EXPLORING</span><a href="buzzbelt.html">Back to BuzzBelt →</a></div></div></section></main>
+<section class="detail-content"><div class="detail-main">
+<h2>Overview</h2><p>Built a program for Georgia Tech's ECE 2035 that locates one specific character, George P. Burdell, in a crowded 64×64 pixel image. The target can appear at scales from 1× to 5× among look-alike faces that may differ by only a color or a small feature.</p>
+<div class="fg-gallery"><figure><img src="george-target.png" alt="Pixel-art mugshot of George P. Burdell"><figcaption><b>The target</b>George's 12×12 mugshot</figcaption></figure><figure><img src="george-crowd.png" alt="Crowd of look-alike pixel faces"><figcaption><b>The crowd</b>Look-alike faces on a noisy background</figcaption></figure><figure><img src="george-scaled.png" alt="Crowd containing a large scaled face"><figcaption><b>Variable scale</b>Faces can appear from 1× to 5×</figcaption></figure><figure><img src="george-found.png" alt="Crowd with a box around George"><figcaption><b>The goal</b>Report the corners of George's bounding box</figcaption></figure></div>
+<p class="fg-credit">Images from ECE 2035 course materials, Georgia Tech.</p>
+<h2>The challenge</h2><p>George appears exactly once and faces never overlap. Every face shares the same silhouette, so the program has to compare details such as the hat emblem, glasses, mouth shape, and the colors of the skin, shirt, hat, and eyes.</p>
+<h2>How the image is stored</h2><p>The scene is a 4,096-byte array in row-major order, with one byte per pixel. Each byte holds one of 11 color codes: 1–8 for faces and 9–11 for the background.</p>
+<h2>Implementation</h2><ul><li>Implemented the search in C and then in RISC-V assembly.</li><li>Handled five possible target scales and near-identical decoys requiring exact matching.</li><li>Designed around three efficiency metrics: code size, instructions executed, and register/memory storage.</li><li>Tested and debugged against varied crowd scenes to verify correct bounding-box output.</li></ul>
+<div class="fg-cards"><div class="fg-card"><strong>64×64</strong>pixel search space</div><div class="fg-card"><strong>5</strong>possible scales</div><div class="fg-card"><strong>2</strong>languages: C and RISC-V</div></div>
+<h2>What I learned</h2><ul><li>Planning an algorithm before writing code, especially before writing assembly.</li><li>Mapping 2D image coordinates onto a linear memory array.</li><li>Weighing tradeoffs between code size, execution time, and storage.</li><li>Using a C version to work out the logic before translating it to RISC-V.</li></ul>
+<h2>Skills applied</h2><p>C, RISC-V assembly, low-level programming, memory addressing, algorithm implementation, debugging, and performance-aware design.</p><div class="next-project"><span class="section-label">CONTINUE EXPLORING</span><a href="buzzbelt.html">Back to BuzzBelt →</a></div></div></section></main>
 <footer><a class="brand" href="index.html">NT<span>.</span></a>
   <span>COMPUTER ENGINEERING · GEORGIA TECH</span>
-  <span>© <span id="year"></span> NOOR-E TASMIN</span>
+  <span>© <span id="year"></span> NOOR-E TASNIM</span>
 </footer>
 </div><script src="script.js"></script></body></html>
