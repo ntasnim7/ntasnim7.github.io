@@ -18,6 +18,13 @@
   .fg-credit { font-size:12px; opacity:.6; }
   .detail-main h2 { margin-top:40px; }
   @media (max-width:600px) { .fg-gallery, .fg-cards { grid-template-columns:1fr; } }
+  .fg-videos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .fg-videos figure { margin:0; padding:14px; border:1px solid rgba(148,163,184,.22); border-radius:14px; background:rgba(148,163,184,.06); }
+  .fg-videos iframe { display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:8px; }
+  .fg-videos figcaption { margin-top:10px; font-size:13px; }
+  .fg-videos figcaption b { display:block; color:#c5b47a; }
+  .fg-videos a { color:inherit; }
+  @media (max-width:600px) { .fg-videos { grid-template-columns:1fr; } }
 </style></head><body><div class="site-shell">
 
 <header class="topbar">
@@ -33,6 +40,7 @@
 <section class="detail-content"><div class="detail-main">
 <h2>Overview</h2><p>Developed a handheld 2D game in C on the ESP32-C6 using course starter code. The player works a packaging line, grabbing parts from a moving conveyor belt and delivering them to fill orders before the belt jams.</p>
 <div class="fg-gallery"><figure><img src="buzzbelt-menu.jpg" alt="BuzzBelt main menu"><figcaption><b>Main menu</b>Shows the highest score and starts a round</figcaption></figure><figure><img src="buzzbelt-gameplay.jpg" alt="BuzzBelt gameplay screen"><figcaption><b>Gameplay</b>Collect the needed part from the moving belt</figcaption></figure><figure><img src="buzzbelt-pause.jpg" alt="BuzzBelt pause menu"><figcaption><b>Pause menu</b>Resume, restart, or return to the main menu</figcaption></figure><figure><img src="buzzbelt-win.jpg" alt="BuzzBelt win screen"><figcaption><b>Win screen</b>Displays the final money and score</figcaption></figure></div>
+<h2>Demo videos</h2><div class="fg-videos"><figure><iframe src="https://www.youtube.com/embed/pgRfw2qNX1c" title="Baseline features" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption><b>Baseline features</b><a href="https://www.youtube.com/watch?v=pgRfw2qNX1c" target="_blank" rel="noreferrer">Watch on YouTube ↗</a></figcaption></figure><figure><iframe src="https://www.youtube.com/embed/JWqxgp8uipI" title="Advanced features" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><figcaption><b>Advanced features</b><a href="https://www.youtube.com/watch?v=JWqxgp8uipI" target="_blank" rel="noreferrer">Watch on YouTube ↗</a></figcaption></figure></div>
 <h2>How to play</h2><ul><li>Move the worker around the screen with the nav switch.</li><li>Check the order at the bottom of the screen, such as "NEED: SODA".</li><li>Pick up the matching part with a push button and deliver it to the box.</li><li>Keep the belt from filling up while working toward the winning goal.</li></ul>
 <h2>Implementation</h2><ul><li>Implemented a custom doubly linked list to manage parts moving along the belt.</li><li>Added player movement with a navigation switch and push-button controls for handling parts and pausing.</li><li>Rendered gameplay, custom 11×11 pixel sprites, and a live status bar on a uLCD display.</li><li>Implemented random part spawning, order tracking, scoring, increasing difficulty, and win/loss states.</li><li>Developed and tested on physical hardware using PlatformIO and ESP-IDF.</li></ul>
 <div class="fg-cards"><div class="fg-card"><strong>ESP32-C6</strong>microcontroller</div><div class="fg-card"><strong>11×11</strong>pixel sprites</div><div class="fg-card"><strong>C</strong>game logic</div></div>
