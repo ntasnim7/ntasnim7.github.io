@@ -2,11 +2,24 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A Raspberry Pi-based system that recognizes known faces, provides hardware feedback, and logs attendance.">
-<title>Facial Attendance & Security System | Noor-e Tasnim</title>
+<title>Facial Attendance &amp; Security System | Noor-e Tasnim</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body><div class="site-shell">
+<link rel="stylesheet" href="style.css">
+<style>
+  .fg-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:24px 0 8px; }
+  .fg-gallery figure, .fg-card { margin:0; padding:14px; border:1px solid rgba(148,163,184,.22); border-radius:14px; background:rgba(148,163,184,.06); }
+  .fg-gallery img { display:block; width:100%; aspect-ratio:3/2; object-fit:contain; background:#000; border-radius:8px; }
+  .fg-gallery figcaption { margin-top:10px; font-size:13px; opacity:.8; }
+  .fg-gallery figcaption b { display:block; color:#c5b47a; }
+  .fg-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:20px 0; }
+  .fg-card strong { display:block; font-size:24px; color:#c5b47a; }
+  .fg-credit { font-size:12px; opacity:.6; }
+  .detail-main h2 { margin-top:40px; }
+  @media (max-width:600px) { .fg-gallery, .fg-cards { grid-template-columns:1fr; } }
+  .fg-gallery figure.fg-wide { grid-column:1 / -1; }
+</style></head><body><div class="site-shell">
 
 <header class="topbar">
   <a class="brand" href="index.html" aria-label="Noor-e Tasnim home">NT<span>.</span></a>
@@ -17,10 +30,18 @@
     <a class="nav-contact" href="about.html#contact">Contact ↗</a>
   </nav>
 </header>
-<main><section class="detail-hero"><a class="back-link" href="projects.html">← ALL PROJECTS</a><div class="eyebrow">PROJECT 02 · EMBEDDED SYSTEMS / COMPUTER VISION</div><h1>Facial Attendance & Security System.</h1><p>A Raspberry Pi-based system that recognizes known faces, provides hardware feedback, and logs attendance.</p><div class="tag-list"><span>PYTHON</span><span>RASPBERRY PI</span><span>OPENCV</span><span>GPIO</span></div></section>
-<section class="detail-content"><div class="detail-main"><h2>Overview</h2><p>Built a real-time attendance and security system on a Raspberry Pi that recognizes known faces with a camera, gives instant hardware feedback, and logs attendance.</p><h2>Implementation</h2><ul><li>Integrated a camera, status LEDs, and an I²C LCD into one embedded system.</li><li>Wrote Python scripts using OpenCV and face_recognition to connect recognition results to GPIO outputs.</li><li>Displayed personalized messages and triggered alerts for unrecognized faces.</li><li>Automated once-per-day attendance logging for each recognized person to a CSV file.</li><li>Used frame scaling to improve real-time performance on resource-constrained hardware.</li><li>Debugged wiring, I²C configuration, GPIO, and camera device issues.</li></ul><h2>Skills applied</h2><p>Python, computer vision, Raspberry Pi, GPIO, peripheral integration, debugging, and persistent data logging.</p><div class="next-project"><span class="section-label">CONTINUE EXPLORING</span><a href="find-george.html">Next project: Find George →</a></div></div></section></main>
+<main><section class="detail-hero"><a class="back-link" href="projects.html">← ALL PROJECTS</a><div class="eyebrow">PROJECT 02 · EMBEDDED SYSTEMS / COMPUTER VISION</div><h1>Facial Attendance & Security System.</h1><p>A Raspberry Pi-based system that recognizes known faces, provides hardware feedback, and logs attendance.</p><div class="tag-list"><span>PYTHON</span><span>RASPBERRY PI</span><span>OPENCV</span><span>GPIO</span><span>I²C</span></div></section>
+<section class="detail-content"><div class="detail-main">
+<h2>Overview</h2><p>Built a real-time attendance and security system on a Raspberry Pi that recognizes known faces with a camera, gives instant hardware feedback, and logs attendance. My goal was a low-cost, end-to-end embedded system that combines computer vision with physical hardware. Completed in November 2025.</p>
+<div class="fg-gallery"><figure class="fg-wide"><img src="facial-welcome.jpg" alt="Raspberry Pi setup showing a welcome message and green LED"><figcaption><b>The hardware setup</b>A known face shows a welcome message and lights the green LED</figcaption></figure><figure><img src="facial-recognized.jpg" alt="Recognized face labeled on screen"><figcaption><b>Recognized user</b>The live camera feed labels a known face</figcaption></figure><figure><img src="facial-intruder.jpg" alt="LCD showing Intruder Detected with a red LED"><figcaption><b>Unrecognized face</b>The LCD shows an alert, the red LED lights up, and the buzzer sounds</figcaption></figure></div>
+<h2>How it works</h2><ul><li><b>Capture:</b> collect images of each known person.</li><li><b>Train:</b> generate face encodings from the image dataset.</li><li><b>Recognize:</b> compare faces in the live camera feed against those encodings.</li><li><b>Respond:</b> update the LCD and LEDs, sound the buzzer for unknown faces, and log attendance for known users.</li></ul>
+<h2>Implementation</h2><ul><li>Integrated a camera, status LEDs, a buzzer, and an I²C LCD into one embedded system.</li><li>Wrote Python scripts using OpenCV and face_recognition to connect recognition results to GPIO outputs.</li><li>Displayed personalized messages and triggered red LED and buzzer alerts for unrecognized faces.</li><li>Automated once-per-day attendance logging for each recognized person to a CSV file.</li><li>Used frame scaling to improve real-time performance on resource-constrained hardware.</li></ul>
+<h2>Challenges</h2><ul><li>Fixed wiring mistakes, GPIO warnings, and I²C setup issues that first kept the LCD from working.</li><li>Resolved camera index errors by finding the correct device path.</li><li>Improved slow recognition by experimenting with frame scaling and optimization.</li></ul>
+<h2>What I learned</h2><p>This project showed me how software and hardware come together to solve real problems, and strengthened my interest in embedded systems and security. Debugging the interaction between the two was one of the most valuable skills I gained.</p>
+<h2>Future improvements</h2><p>I'd like to add more detailed logging and stronger alerts. Possible uses include classroom attendance, workplace check-ins, and basic home or office security.</p>
+<h2>Skills applied</h2><p>Python, computer vision, Raspberry Pi, GPIO, I²C communication, breadboard prototyping, debugging, and persistent data logging.</p><div class="next-project"><span class="section-label">CONTINUE EXPLORING</span><a href="find-george.html">Next project: Find George →</a></div></div></section></main>
 <footer><a class="brand" href="index.html">NT<span>.</span></a>
   <span>COMPUTER ENGINEERING · GEORGIA TECH</span>
-  <span>© <span id="year"></span> NOOR-E TASMIN</span>
+  <span>© <span id="year"></span> NOOR-E TASNIM</span>
 </footer>
 </div><script src="script.js"></script></body></html>
